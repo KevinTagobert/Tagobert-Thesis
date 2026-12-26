@@ -14,11 +14,29 @@ Notebook Execution Order
 
 The notebooks should be ran in the following order:
 
+1. Price_Data 
+Downloads SPY holdings and Yahoo Finance price data, then creates the ticker-year price panel.
 
-- 1 Price Data | Collects historical stock prices and sector information
-- 2 Financial Data | Collects financial and accounting data from SEC EDGAR
-- 3 Processing Data | Merges the datasets, constructs the variables, and applies the data treatment procedures
-- 4 Regressions | Runs the regression models and generates the statistical results used in the thesis 
+2. Financial Data
+Downloads SEC EDGAR accounting data and converts it into calendar-year observations.
+
+3. Prices and Splits
+Reconstructs historical traded prices using Yahoo Close prices and later stock splits.
+
+4. Shares
+Corrects EDGAR share counts for stock splits and reporting-unit errors.
+
+5. Processing Data
+Merges the datasets and constructs market capitalisation, valuation multiples, growth measures and controls.
+
+6. Regressions
+Estimates the matched and mismatched regression models and produces the statistical results.
+
+7. Thesis Tables
+Generates the tables used in the thesis.
+
+8. Thesis Figures
+Generates the four thesis figures and their captions.
 
 Data Storage and Transfer Between Notebooks
 
@@ -39,19 +57,9 @@ The process is:
 
 This process must be repeated for each intermediate dataset required by the following notebooks.
 
-Data Processing Pipeline
-
-- Price Data | Collects historical stock prices and sector information using Yahoo Finance and the S&P 500 company list.
-
-- Financial Data | Collects financial data from SEC EDGAR and constructs calendar-year financial observations.
-
-- Processing Data | Uses the outputs from the Price Data and Financial Data notebooks. The datasets are merged, and the valuation multiples, one-year and three-year growth variables, control variables, and technology-sector indicator are constructed. The relevant sample restrictions and winsorization procedures are applied.
-
-- Regressions | Uses the processed dataset to estimate the matched and mismatched growth-multiple regression models. The notebook also generates descriptive statistics and regression results used in the thesis.
-
 Reproducing the Results
 
-To reproduce the results, youcan either run the full data collection and processing pipeline or use the original processed dataset as the input for the Regressions notebook.
+To reproduce the results, you can either run the full data collection and processing pipeline or use the original processed dataset as the input for the Regressions notebook.
 
 When running the full pipeline, all Google Drive URLs must be updated to correspond to the newly generated files. Otherwise, a notebook may use an output file from a previous execution rather than the newly generated data.
 
